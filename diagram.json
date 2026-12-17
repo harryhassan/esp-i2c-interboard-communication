@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Hassan Ali",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    {
+      "type": "board-bmp180",
+      "id": "bmp1",
+      "top": -152.44,
+      "left": -120.54,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu1",
+      "top": -160.22,
+      "left": -16.28,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -176,
+      "left": 226.4,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bmp1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "bmp1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bmp1:SDA", "esp:21", "green", [ "v364.8", "h211.01", "v-192" ] ],
+    [ "bmp1:SCL", "esp:22", "yellow", [ "v393.6", "h249.41", "v-249.6" ] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "h-47.16", "v192.52" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "h-38.4", "v307.12" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "h-19.2", "v383.92", "h144", "v-172.8" ] ],
+    [ "imu1:SCL", "esp:22", "yellow", [ "h-28.8", "v124.8", "h124.8" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-86.4", "v364.9", "h-144.15" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-96", "v172.8" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-76.8", "v201.8" ] ],
+    [ "lcd1:SCL", "esp:22", "yellow", [ "h-67.2", "v163.5", "h-91.24" ] ]
+  ],
+  "dependencies": {}
+}
